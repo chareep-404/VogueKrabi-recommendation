@@ -1,0 +1,137 @@
+:root {
+    color-scheme: light;
+    --vg-red-600: #b71c2b;
+    --vg-red-700: #9b1625;
+    --vg-red-800: #7e111e;
+    --vg-red-50: #fdf1f2;
+    --vg-red-100: #fadde0;
+    --vg-gold-500: #c9a24b;
+    --vg-gold-300: #e6c46a;
+    --vg-gold-700: #8a6a1f;
+    --vg-gold-800: #6b5216;
+    --vg-gold-50: #fbf5e3;
+    --vg-gold-100: #f4e7bc;
+    --vg-neutral-900: #201c19;
+    --vg-neutral-800: #2b2623;
+    --vg-neutral-700: #49423d;
+    --vg-neutral-600: #6b645d;
+    --vg-neutral-500: #857e77;
+    --vg-neutral-300: #c9c2ba;
+    --vg-neutral-200: #e5e0da;
+    --vg-neutral-100: #f3f0ec;
+    --vg-neutral-50: #faf8f6;
+    --vg-white: #fff;
+    --vg-success-bg: #e8f4eb;
+    --vg-success-fg: #245c32;
+    --vg-success-bd: #bbd8c2;
+    --vg-error-bg: #fbeaea;
+    --vg-error-fg: #8b2020;
+    --vg-error-bd: #e7b6b6;
+    --vg-focus-ring: #1f63c5;
+    --vg-overlay-ink: rgb(32 28 25 / 38%);
+    --vg-overlay-ink-strong: rgb(32 28 25 / 60%);
+    --vg-overlay-ink-shadow: rgb(32 28 25 / 22%);
+    --vg-overlay-white-border: rgb(255 255 255 / 48%);
+    --vg-overlay-white-strong-border: rgb(255 255 255 / 85%);
+    --vg-overlay-white-soft-border: rgb(255 255 255 / 40%);
+    --vg-overlay-gold-border: rgb(244 231 188 / 38%);
+    --vg-footer-divider: rgb(255 255 255 / 15%);
+    --vg-font-sans: "Noto Sans Thai", Sarabun, Tahoma, system-ui, sans-serif;
+    --vg-font-display: "Noto Sans Thai", Sarabun, Tahoma, system-ui, sans-serif;
+    --vg-text-xs: 0.8125rem;
+    --vg-text-sm: 0.9375rem;
+    --vg-text-base: 1rem;
+    --vg-text-lg: 1.125rem;
+    --vg-text-xl: 1.375rem;
+    --vg-text-2xl: 1.75rem;
+    --vg-text-3xl: 2.25rem;
+    --vg-text-hero: clamp(2.6rem, 5.4vw, 5rem);
+    --vg-space-1: 0.25rem;
+    --vg-space-2: 0.5rem;
+    --vg-space-3: 0.75rem;
+    --vg-space-4: 1rem;
+    --vg-space-5: 1.5rem;
+    --vg-space-6: 2rem;
+    --vg-space-7: 3rem;
+    --vg-space-8: 4rem;
+    --vg-radius-sm: 0.375rem;
+    --vg-radius-md: 0.625rem;
+    --vg-radius-lg: 1rem;
+    --vg-radius-xl: 1.5rem;
+    --vg-radius-pill: 999px;
+    --vg-shadow-1: 0 0.25rem 1rem rgb(43 38 35 / 6%);
+    --vg-shadow-2: 0 1rem 2.5rem rgb(43 38 35 / 12%);
+    --vg-shadow-3: 0 1.25rem 3rem rgb(43 38 35 / 18%);
+    --vg-transition-fast: 120ms ease;
+    --vg-transition-base: 200ms ease;
+    --vg-tap-target: 2.75rem;
+    --vg-content-width: 82rem;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+}
+
+body {
+    margin: 0;
+    background: var(--vg-white);
+    color: var(--vg-neutral-800);
+    font-family: var(--vg-font-sans);
+    font-size: var(--vg-text-base);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+select,
+textarea {
+    color: inherit;
+    font: inherit;
+}
+
+button,
+a,
+select {
+    -webkit-tap-highlight-color: transparent;
+}
+
+a {
+    color: inherit;
+}
+
+img,
+svg {
+    display: block;
+}
+
+img {
+    max-width: 100%;
+}
+
+::selection {
+    background: var(--vg-gold-100);
+    color: var(--vg-neutral-900);
+}
+
+:focus-visible {
+    outline: 3px solid var(--vg-focus-ring);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
