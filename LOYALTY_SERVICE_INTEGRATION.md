@@ -32,6 +32,20 @@ The PHP app becomes the web presentation and catalog/operations surface. It must
 - `public/redeem.php`: become a CSRF-protected API adapter. The service owns balance/inventory checks and idempotent transaction; PHP must not decrement a local balance.
 - `public/admin/import.php`: retain upload/preview; post normalized data to the loyalty service on final commit.
 
+
+
+## Product and member data to reuse from this repository
+
+- The storefront at `public/index.php` already combines product catalogue browsing, categories, customer interest tracking and recommendations based on interest/popularity. Keep those shopping/discovery surfaces and let member loyalty add a signed-in balance/reward context.
+- `public/member.php` distinguishes available, held/pending and POS balance, and displays the POS import freshness. The member summary API should return these as separate fields; the screen must never show pending held points as a completed spend.
+- `public/redeem.php` reserves points and inventory transactionally and uses a request token to avoid duplicate requests. Preserve that safety at the service boundary with API idempotency and one authoritative inventory/point transaction.
+- Existing redemption states are pending, approved, rejected, fulfilled and cancelled. The approved physical reward tells members to pick up at the customer service counter on floor 1. Show these states as text and keep this approval flow until the business chooses which rewards can issue coupons immediately.
+- `public/admin/import.php` supports POS file upload and preview for TXT, CSV and spreadsheet formats before committing a batch. Keep preview and row-level error feedback. Final commit sends normalized events to the loyalty API with retry-safe source transaction IDs.
+- The current README says 25 THB earns 1 point and includes seeded sample balances/rewards. Treat these as existing implementation facts, not automatically approved rules for the new service. Confirm earning amount, eligible spend, expiry and reward policy before cutover.
+- Existing member login uses member code/password with an Admin-issued activation. Keep a verified account-linking step for legacy member codes when introducing email OTP; email control alone does not verify the imported phone.
+
+The local member prototype now displays available points, held points, POS total and import freshness, and shows a pending redemption state. Those values are mock content only.
+
 ## Phases
 
 1. Agree on member identifier mapping, reward approval vs instant issue, POS event format, staff permissions and service authentication.
@@ -43,7 +57,7 @@ The PHP app becomes the web presentation and catalog/operations surface. It must
 
 ## Design
 
-The existing repo uses the VOGUE red/gold/neutral tokens in `public/css/tokens.css`. The current Figma member screen uses dark green. Align the member UI with the existing `--vg-*` token palette when Figma editing is available.
+The existing repo uses the VOGUE red/gold/neutral tokens in `public/css/tokens.css`. The current Figma member screen uses dark green. The local prototype uses the existing `--vg-*` red/gold/neutral palette. The Figma MCP call limit blocked edits to the Figma file during this pass; align it to the same palette once access is available.
 
 ## Status
 
